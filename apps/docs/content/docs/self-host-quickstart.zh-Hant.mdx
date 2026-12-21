@@ -36,7 +36,9 @@ multica setup self-host --server-url http://localhost:8080 --app-url http://loca
 
 執行電腦仍需自行安裝並登入受支援的 AI 程式設計工具。
 
-## 遠端存取
+## 遠端存取 [#remote-access]
+
+[反向代理範例](https://github.com/wsshow/multica/blob/main/SELF_HOSTING_ADVANCED.md#reverse-proxy)
 
 Compose 範例僅綁定 `127.0.0.1`。跨電腦存取請使用帶 TLS 的反向代理，設定自己的 `FRONTEND_ORIGIN`、`MULTICA_APP_URL`、`MULTICA_PUBLIC_URL`、`CORS_ALLOWED_ORIGINS` 與上傳網址。桌面端的 `localhost` 指桌面端所在電腦。
 

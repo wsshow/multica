@@ -58,18 +58,16 @@ function Hero() {
 const INSTALL: { title: string; body: string; code: CodeVariant[] }[] = [
   {
     title: "Install it",
-    body: "One line in a terminal on macOS and Linux, or in PowerShell on Windows. Homebrew works too.",
+    body: "Run the installer from the root of the customized checkout.",
     code: [
-      { label: "macOS / Linux", code: "curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash" },
-      { label: "Windows", code: "irm https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.ps1 | iex" },
-      { label: "Homebrew", code: "brew install multica-ai/tap/multica" },
+      { label: "macOS / Linux", code: "MULTICA_RELEASE_REPOSITORY=wsshow/multica bash scripts/install.sh" },
+      { label: "Windows", code: '$env:MULTICA_RELEASE_REPOSITORY="wsshow/multica"\n.\\scripts\\install.ps1' },
     ],
   },
   {
     title: "Connect the computer",
     body: "Setup saves the server, signs you in through the browser, and starts the daemon. Running your own Multica? Give it your server’s addresses.",
     code: [
-      { label: "Multica Cloud", code: "multica setup" },
       {
         label: "Self-hosted",
         code: "multica setup self-host \\\n  --server-url https://api.example.com \\\n  --app-url https://app.example.com",

@@ -136,3 +136,24 @@ const (
 	RuntimeGCSkipWorkspaceMismatch            = "workspace_mismatch"
 	RuntimeGCSkipNonTerminalTask              = "non_terminal_task"
 )
+
+func (*BusinessMetrics) RecordTaskSupplementClaim(result string)     {}
+func (*BusinessMetrics) RecordIssuePullRequestList(empty bool)       {}
+func (*BusinessMetrics) RecordGitHubPRSnapshotViewRefresh()          {}
+func (*BusinessMetrics) RecordGitHubPRSnapshotRefresh(result string) {}
+func (*BusinessMetrics) RecordTaskMessageBatch(clientVersion string, flushIntervalMs int64, rows int) {
+}
+func (*BusinessMetrics) RecordDaemonHTTPHeartbeat(reason string, runtimes int)                {}
+func (*BusinessMetrics) RecordStorageQuotaSum(source, result string, durationSeconds float64) {}
+func (*BusinessMetrics) RecordStorageQuotaDecision(action, source, result string)             {}
+func (*BusinessMetrics) RecordAPIRateLimitDecision(class, decision string)                    {}
+
+const (
+	TaskSupplementClaimGateHit = "gate_hit"
+	TaskSupplementClaimEmpty   = "empty"
+	TaskSupplementClaimClaimed = "claimed"
+)
+
+const RuntimeGCSkipDependencyBusy = "dependency_busy"
+
+func (*BusinessMetrics) RecordCloudRequest(op, status string, durationSeconds float64) {}

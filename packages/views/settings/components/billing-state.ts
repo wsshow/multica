@@ -24,7 +24,8 @@ export type AutopilotUsageView =
  * Quota admission counts completed and reserved runs. Keep reserved work
  * visible so the progress bar matches the server's blocking decision for a
  * limited workspace. Limit mode and the reached decision are server facts;
- * this helper only prepares presentation values.
+ * this helper only prepares presentation values. Observe never blocks a run,
+ * so the server sends no reached decision and the limit never reads as hit.
  */
 export function resolveAutopilotUsage(
   entitlements: WorkspaceSubscriptionEntitlements,
@@ -36,7 +37,8 @@ export function resolveAutopilotUsage(
   }
 
   if (!failed && usage !== undefined && usage.action !== "off") {
-    const { used, reserved, total, limit, reached, reset_at: resetAt } = usage;
+    const { used, reserved, total, limit, reset_at: resetAt } = usage;
+    const reached = usage.action === "observe" ? false : usage.reached;
     if (
       used !== null &&
       reserved !== null &&
@@ -108,4 +110,24 @@ export function yearlyPriceMonthlyEquivalent(
 ): number | null {
   if (price.interval !== "year" || price.intervalCount !== 1) return null;
   return price.unitAmount % 12 === 0 ? price.unitAmount / 12 : null;
+}
+
+/**
+ * Applies a percent-off coupon to a minor-unit price. Returns null when the
+ * discount is out of range or would not reduce the amount.
+ */
+export function discountedMinorAmount(
+  amount: number,
+  percentOff: number,
+): number | null {
+  if (
+    !Number.isFinite(amount) ||
+    !Number.isFinite(percentOff) ||
+    percentOff <= 0 ||
+    percentOff >= 100
+  ) {
+    return null;
+  }
+  const discounted = Math.round((amount * (100 - percentOff)) / 100);
+  return discounted > 0 && discounted < amount ? discounted : null;
 }

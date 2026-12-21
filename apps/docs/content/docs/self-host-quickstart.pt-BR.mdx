@@ -1,0 +1,54 @@
+---
+title: Início rápido de auto-hospedagem
+description: Inicie o Multica com Docker Compose, faça login e conecte seu primeiro computador.
+---
+
+## Instância pessoal
+
+Com Docker Compose 2.30 ou posterior, siga o [guia de instalação pessoal](https://github.com/wsshow/multica/blob/main/docs/integrated-image.md#personal-deployment). Abra o endereço exibido no terminal, normalmente `http://localhost:8080`. Use o código de uso único para criar o proprietário com nome de usuário e senha. O PostgreSQL e os arquivos ficam em volumes locais.
+
+## Serviços separados [#1-start-multica]
+
+Para compilar esta edição, instale Docker Compose, Git, Make e OpenSSL.
+
+```bash
+git clone https://github.com/wsshow/multica.git
+cd multica
+make selfhost-build
+```
+
+## Verificação [#2-confirm-the-services-are-ready]
+
+```bash
+docker compose -f docker-compose.selfhost.yml ps
+curl -fsS http://localhost:8080/readyz
+```
+
+## Acesso [#3-choose-how-to-access]
+
+Por padrão, a interface usa `http://localhost:3000` e a API usa `http://localhost:8080`. Para acesso remoto, configure os endereços públicos e o proxy WebSocket conforme as [variáveis de ambiente](/environment-variables).
+
+### Acesso remoto [#remote-access]
+
+Veja os [exemplos de proxy reverso](https://github.com/wsshow/multica/blob/main/SELF_HOSTING_ADVANCED.md#reverse-proxy).
+
+## Login [#4-log-in-and-create-a-workspace]
+
+Nos serviços separados, configure o envio de e-mail ou o Google OAuth antes de entrar e criar o espaço de trabalho.
+
+## Conecte um computador [#5-connect-a-computer]
+
+Use o [Desktop](/desktop-app) desta edição ou instale a [CLI](/cli). Na mesma máquina dos serviços separados, execute:
+
+```bash
+multica setup self-host --server-url http://localhost:8080 --app-url http://localhost:3000
+multica daemon status
+```
+
+## Primeira execução [#6-complete-the-first-run]
+
+Conecte uma [ferramenta de IA](/install-agent-runtime), crie um agente e atribua uma tarefa. Verifique o resultado e o histórico.
+
+## Atualização
+
+Antes de atualizar, faça backup do PostgreSQL, dos arquivos e das chaves. Use a versão revisada do repositório personalizado e execute novamente `make selfhost-build` para os serviços separados. Para a instalação pessoal, use o instalador original.

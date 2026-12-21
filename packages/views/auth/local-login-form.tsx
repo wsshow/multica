@@ -123,7 +123,7 @@ export function LocalLoginForm({ logo, setupRequired, sessionExpired, onSubmit }
         <CardFooter>
           <Button type="submit" form="local-login-form" className="w-full" size="lg"
             disabled={isPending} aria-busy={isPending}>
-            {isPending && <Loader2 className="animate-spin" aria-hidden />}
+            {isPending && <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden />}
             {setupRequired ? t(($) => $.local.setup_submit) : t(($) => $.local.sign_in)}
           </Button>
         </CardFooter>

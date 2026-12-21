@@ -3,6 +3,17 @@
 Versions in this file belong to this customized edition. See
 [the source version mapping](docs/version-mapping.md) for upstream provenance.
 
+## Unreleased
+
+- Merge official [v0.17.1](https://github.com/multica-ai/multica/releases/tag/v0.17.1)
+  (`bfdc2dcd86e9fbc7831f6d7e42c570aa1a876f5b`), including 1,184 commits
+  since v0.11.1. This includes collaborative editing, guest access, remote
+  CLI login, and runtime management improvements.
+- Keep local password sign-in, bundled CLI, operator-managed endpoints,
+  disabled telemetry and independent release numbering. Advertise CLI
+  compatibility 0.17.1. Preserve migrations 697 and 698 for personal
+  deployments and apply the new autopilot migrations as 964 and 965.
+
 ## 0.1.7 — 2026-11-20
 
 - Add personal self-hosting with managed PostgreSQL, local attachments, and

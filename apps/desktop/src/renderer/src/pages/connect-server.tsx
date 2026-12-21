@@ -51,7 +51,7 @@ export function ConnectServerPage() {
           <CardFooter>
             <Button type="submit" form="desktop-server-form" className="w-full" size="lg"
               disabled={isPending} aria-busy={isPending}>
-              {isPending && <Loader2 className="animate-spin" aria-hidden />}
+              {isPending && <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden />}
               {t(($) => $.desktop.connection.connect)}
             </Button>
           </CardFooter>

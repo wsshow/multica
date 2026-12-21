@@ -137,10 +137,11 @@ describe("HelpLauncher", () => {
     ["zh-Hans", "https://docs.example.test/docs/zh"],
     ["zh-Hant", "https://docs.example.test/docs/zh-Hant"],
     ["fr", "https://docs.example.test/docs/fr"],
+    ["pt-BR", "https://docs.example.test/docs/pt-BR"],
   ])("links Docs to the %s docs", (language, href) => {
     i18nState.language = language;
     render(<HelpLauncher />);
-    expect(screen.getByRole("link", { name: /Docs/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Documentation/ })).toHaveAttribute(
       "href",
       href,
     );
@@ -153,7 +154,7 @@ describe("HelpLauncher", () => {
     render(<HelpLauncher />);
     expect(screen.queryByText("Desktop app")).not.toBeInTheDocument();
     // The rest of the menu is unaffected by the gate.
-    expect(screen.getByText("Docs")).toBeInTheDocument();
+    expect(screen.getByText("Documentation")).toBeInTheDocument();
   });
 
 });
