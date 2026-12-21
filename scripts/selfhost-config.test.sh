@@ -127,7 +127,7 @@ node -e '
   want("backend COLLAB_SECRET", backend.COLLAB_SECRET, "collab-secret-from-env");
   want("collab COLLAB_SECRET", collab.environment.COLLAB_SECRET, "collab-secret-from-env");
   want("collab MULTICA_API_URL", collab.environment.MULTICA_API_URL, "http://backend:8096");
-  want("collab image", collab.image, "ghcr.io/multica-ai/multica-collab:latest");
+  want("collab image", collab.image, "multica-collab:dev");
   want("backend FF_ISSUE_DESCRIPTION_LIVE", backend.FF_ISSUE_DESCRIPTION_LIVE, "true");
   if (collab.ports && collab.ports.length) throw new Error("collab must not publish a port; editors reach it through the backend");
 ' "$collab_config"
@@ -150,15 +150,12 @@ require_config "$config" 'DATABASE_MIN_CONNS: ""'
 # into the backend environment is the whole change once that is settled.
 not_passed_to_backend="$(
   cat <<'EOF'
-ANALYTICS_DISABLED                   Cloud product analytics (PostHog); self-host ships no key and opts out of telemetry with DO_NOT_TRACK
-ANALYTICS_ENVIRONMENT                Cloud product analytics (PostHog)
-POSTHOG_API_KEY                      Cloud product analytics (PostHog)
-POSTHOG_HOST                         Cloud product analytics (PostHog)
 FF_BILLING_WORKSPACE_SUBSCRIPTIONS   needs multica-cloud billing, which self-host does not run
 CLOUDFRONT_PRIVATE_KEY_SECRET        Cloud reads the key from AWS Secrets Manager; it outranks CLOUDFRONT_PRIVATE_KEY and .env.example ships a default name, so passing it would break the key self-host does pass
 MULTICA_FEATURE_FLAGS_FILE           a path inside the container: set it in a compose override together with the mount; FF_ variables cover single flags
 MULTICA_APPS_SECRET_KEY              remote MCP apps run inside Connected Apps, which needs Composio; self-host does not configure Composio yet
 LOCAL_UPLOAD_DIR                     uploads must stay on the backend_uploads volume mounted at /app/data/uploads
+MULTICA_RELEASE_REPOSITORY           release metadata for the frontend and standalone CLI only
 MULTICA_SERVER_URL                   the server only writes this name into agent setup commands; the daemon sets it
 MULTICA_WORKSPACE_ID                 the server only writes this name into agent setup commands; the daemon sets it
 CHANNEL_WS_LEASE_BACKEND             Redis channel leases are for multi-replica deployments; compose runs one backend on the PostgreSQL lease backend
