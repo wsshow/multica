@@ -10,33 +10,35 @@ release:
   # replace only the matching CLI artifact and retry the upload; unrelated
   # release assets (for example manually published macOS builds) stay intact.
   replace_existing_artifacts: true
+  extra_files:
+    - glob: .git/release-commits.txt
   header: |
     ## 本次更新
 
-    {{ .Tag }} 新增个人部署入口，使用现有的 v0.11.1 源码基线和 CLI 功能兼容版本。
+    {{ .Tag }} 同步官方 [v0.17.1](https://github.com/multica-ai/multica/releases/tag/v0.17.1)，包含自 v0.11.1 以来的 1,184 个上游提交。定制版继续保留账号密码登录、桌面内置 CLI 和遥测禁用设置。
 
     ### 主要变化
 
-    - **个人一键部署**：中文脚本默认安装最新稳定版。PostgreSQL 自动启动，附件与密钥保存在本地。按需接入自己的 PostgreSQL 或 S3。
-    - **账号密码登录**：输入终端里的一次性初始化码，创建管理员和默认个人工作区。Web 和桌面端无需配置邮件服务。
-    - **桌面首次连接**：输入一个一体化服务地址即可保存连接配置。
-    - **备份和升级**：将默认数据库、附件和密钥保存到同一份归档。升级时可先备份、直接升级或取消。
+    - **个人部署** 支持交互配置端口、数据库和附件存储。Redis 默认关闭，可选择随应用启动或连接已有服务。
+    - **文档与任务** 支持在任务和对话旁查看文档。部署协作服务后可启用实时共同编辑。
+    - **运行时与 CLI** 新增独立 CLI 配置向导和远程登录流程，方便在没有浏览器的电脑上连接自建服务。
+    - **桌面下载** 网页下载入口指向定制版安装包。
 
     ### 升级须知
 
-    - 已有外部服务部署可按原方式升级。切换到个人部署时，先备份数据库、附件和密钥，再安排数据迁移。
-    - 个人部署的默认访问地址为 `http://localhost:8080`。
+    - 升级前请备份数据库、附件、密钥和环境配置。个人部署可重新运行安装脚本并选择备份后升级，外部数据库和对象存储请单独备份。
+    - 现有个人登录迁移编号保持不变。CLI 功能兼容版本为 `0.17.1`，安装包和更新检查使用定制版本 `{{ .Version }}`。
 
     ### 下载与部署
 
-    - CLI：macOS、Linux、Windows，均提供 AMD64 / ARM64。
-    - 桌面客户端：Linux（AppImage、DEB、RPM）和 Windows（EXE），提供 x64 / ARM64；本次不包含 macOS 桌面安装包。
-    - 一体化镜像：`fkteams/multica:{{ .Version }}`，支持 Linux AMD64 / ARM64；稳定版同时更新 `latest`。
+    - CLI 支持 macOS、Linux 和 Windows，均提供 AMD64 和 ARM64。
+    - 桌面端提供 Linux（AppImage、DEB、RPM）和 Windows（EXE）的 x64 和 ARM64 未签名安装包。本次不提供 macOS 桌面安装包。
+    - 一体化镜像 `fkteams/multica:{{ .Version }}` 支持 Linux AMD64 和 ARM64，稳定版同时更新 `latest`。
 
-    安装包及校验文件见本页附件。更多内容见[中文部署说明](https://github.com/wsshow/multica/blob/main/docs/integrated-image.zh.md)和[源码版本映射](https://github.com/wsshow/multica/blob/{{ .Tag }}/docs/version-mapping.md)。
+    [中文部署说明](https://github.com/wsshow/multica/blob/{{ .Tag }}/docs/integrated-image.zh.md) · [源码版本映射](https://github.com/wsshow/multica/blob/{{ .Tag }}/docs/version-mapping.md) · [完整提交标题清单](https://github.com/wsshow/multica/releases/download/{{ .Tag }}/release-commits.txt)
 
     <details>
-    <summary>完整提交记录与贡献者（点击展开）</summary>
+    <summary>提交记录与贡献者（点击展开）</summary>
 
   footer: |
     </details>
@@ -100,5 +102,6 @@ changelog:
   use: github
   # Only author logins should create contributor mentions, not product syntax
   # such as @all in commit subjects. Keep every commit so all authors get credit.
-  format: '{{ .SHA }} {{ replace .Message "@" "@<!-- -->" }}{{ if .Logins }} ({{ .Logins | englishJoin }}){{ end }}'
+  abbrev: 10
+  format: '{{ .SHA }} {{ replace (printf "%.46s" .Message) "@" "@<!-- -->" }}{{ if ne .Message (printf "%.46s" .Message) }}…{{ end }}{{ if .Logins }} ({{ .Logins | englishJoin }}){{ end }}'
   sort: asc

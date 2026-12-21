@@ -8,9 +8,9 @@
   "previous_upstream_commit": "e1fe10d6694848e35dd1aa00e08cd11d93e545ac",
   "customized_parent": "95c630f28433af40c4b1ee32a96764b84ee0eb73",
   "customized_release_before_sync": "v0.1.7",
-  "customized_release_after_sync": null,
+  "customized_release_after_sync": "v0.1.8",
   "reviewed_on": "2026-12-21",
-  "scope": "Merge all 1184 commits in v0.11.1..v0.17.1. No customized release.",
+  "scope": "Merge all 1184 commits in v0.11.1..v0.17.1. Integrated via PR #8 and first distributed in customized release v0.1.8.",
   "bootstrap": {
     "comparison_commit": "87ec077e5f56ff66342caef1df1638780acfdf2e",
     "initial_customized_commit": "fcd80467b2cf795a02310a37c921f8f2646ed24e",
@@ -307,7 +307,8 @@
   },
   "cli_compatibility_version": "0.17.1",
   "verification": {
-    "status": "remote_ci_required",
+    "status": "sync_pr_ci_passed",
+    "merge_commit": "383721450121fe781f5cff8bd9da387a1bae3ef6",
     "local_static_checks": [
       "make sqlc",
       "go build ./...",
@@ -317,7 +318,7 @@
       "pnpm typecheck",
       "pnpm lint"
     ],
-    "tests": "CI only. No local tests or services."
+    "tests": "PR #8 passed CI, mobile verification, migration numbering and the AMD64 integrated image smoke check on bfee95e27. No local tests or services."
   },
   "api_behavior": "Use the advertised compatibility version for runtime gates and keep cli_version for updates and display.",
   "post_merge_adjustments": [

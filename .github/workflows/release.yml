@@ -112,6 +112,13 @@ jobs:
       - name: Record Go toolchain
         run: go version
 
+      - name: Collect full commit titles for the release attachment
+        shell: bash
+        run: |
+          previous=$(git describe --tags --match 'v[0-9]*' --first-parent --abbrev=0 HEAD^)
+          git log --reverse --format='%H %s' "$previous..HEAD" > .git/release-commits.txt
+          test -s .git/release-commits.txt
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v6.4.0
         with:

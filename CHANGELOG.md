@@ -3,7 +3,11 @@
 Versions in this file belong to this customized edition. See
 [the source version mapping](docs/version-mapping.md) for upstream provenance.
 
-## Unreleased
+## 0.1.8 — 2026-12-21
+
+- Configure personal deployments with the interactive setup wizard, including
+  optional managed or external Redis. Use the standalone CLI setup wizard
+  to connect to your own server. Web downloads point to customized releases.
 
 - Merge official [v0.17.1](https://github.com/multica-ai/multica/releases/tag/v0.17.1)
   (`bfdc2dcd86e9fbc7831f6d7e42c570aa1a876f5b`), including 1,184 commits
