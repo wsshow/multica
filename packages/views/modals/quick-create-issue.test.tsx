@@ -1299,9 +1299,9 @@ describe("AgentCreatePanel", () => {
         metadata: { cli_version: "0.1.2", cli_compatibility_version: "0.7.2" },
       }];
       renderPanel({ onClose: vi.fn(), isExpanded: false, setIsExpanded: vi.fn() });
-      await user.click(screen.getByRole("button", { name: /Bohan/ }));
+      await user.click(pickerRow(/Bohan/));
       await user.type(screen.getByPlaceholderText(
-        'Tell the agent what to do, e.g. "let Bohan fix the inbox loading slowness in the Web project"',
+        'Tell the agent what to do, e.g. "fix the slow inbox loading in the Web project"',
       ), "Ship it");
       const create = screen.getByRole("button", { name: /^Create$/i });
       expect(create).not.toHaveAttribute("aria-disabled", "true");
