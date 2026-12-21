@@ -818,7 +818,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     expect(markStarPromptStarred).not.toHaveBeenCalled();
     expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveAttribute(
       "href",
-      "https://github.com/multica-ai/multica",
+      "https://github.com/wsshow/multica",
     );
   });
 
@@ -900,7 +900,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     expect(useGithubStarLocalStore.getState().status).not.toBe("starred");
     expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveAttribute(
       "href",
-      "https://github.com/multica-ai/multica",
+      "https://github.com/wsshow/multica",
     );
   });
 });
