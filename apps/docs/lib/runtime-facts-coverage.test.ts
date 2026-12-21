@@ -382,9 +382,9 @@ describe("runtime facts in docs", () => {
     for (const file of readmes) {
       const line = readRepoFile(file)
         .split("\n")
-        .find((l) => l.includes("/providers#"));
+        .find((l) => /\/providers(?:\.(?:ja|zh))?\.mdx#/.test(l));
       if (line === undefined) {
-        problems.push(`${file}: no line links to the providers steering section (/providers#...)`);
+        problems.push(`${file}: no line links to the providers steering section (providers*.mdx#...)`);
         continue;
       }
       for (const name of steerable) {

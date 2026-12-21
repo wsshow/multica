@@ -137,12 +137,12 @@ describe("docsAlternates", () => {
     const { docsAlternates } = await import("./site");
 
     expect(docsAlternates(["agents"])).toEqual({
-      canonical: "https://www.multica.ai/docs/agents",
+      canonical: "https://docs.example.test/docs/agents",
       languages: {
-        en: "https://www.multica.ai/docs/agents",
-        zh: "https://www.multica.ai/docs/zh/agents",
-        "pt-BR": "https://www.multica.ai/docs/pt-BR/agents",
-        "x-default": "https://www.multica.ai/docs/agents",
+        en: "https://docs.example.test/docs/agents",
+        zh: "https://docs.example.test/docs/zh/agents",
+        "pt-BR": "https://docs.example.test/docs/pt-BR/agents",
+        "x-default": "https://docs.example.test/docs/agents",
       },
     });
   });
