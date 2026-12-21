@@ -1,3 +1,4 @@
+import { configureDeploymentLinks } from "@multica/core/platform/deployment-links";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -32,7 +33,7 @@ let qc: QueryClient;
 beforeEach(() => {
   qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
 });
-afterEach(() => { cleanup(); qc.clear(); vi.clearAllMocks(); });
+afterEach(() => { configureDeploymentLinks({}); cleanup(); qc.clear(); vi.clearAllMocks(); });
 
 function mount(folderId?: string) {
   render(
@@ -45,13 +46,14 @@ function mount(folderId?: string) {
 }
 
 it("introduces Docs on an empty workspace and creates the first doc", async () => {
+  configureDeploymentLinks({ docsUrl: "https://docs.example.test/docs" });
   qc.setQueryData(docKeys.tree("ws"), { folders: [], docs: [] });
   apiMock.createDoc.mockResolvedValue(doc("first", ""));
   mount();
 
   expect(screen.getByRole("heading", { level: 2, name: enDocs.intro.title })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Read the docs" }).getAttribute("href"))
-    .toBe("https://multica.ai/docs/workspace-docs");
+    .toBe("https://docs.example.test/docs/workspace-docs");
 
   fireEvent.click(screen.getByRole("button", { name: "New doc" }));
   await waitFor(() => expect(push).toHaveBeenCalledWith("/docs/first"));

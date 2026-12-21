@@ -197,6 +197,7 @@ describe("SquadsPage header", () => {
   });
 
   it("introduces squads and offers to create or import the first one when there are none", async () => {
+    configureDeploymentLinks({ docsUrl: "https://docs.example.test/docs" });
     const user = userEvent.setup();
     mocks.squads = [];
     renderPage();
