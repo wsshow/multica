@@ -1,6 +1,6 @@
 # Multica
 
-English · [简体中文](README.zh.md) · [日本語](README.ja.md)
+English · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md)
 
 This customized edition of Multica is a self-hosted workspace for assigning issues to AI coding agents, tracking progress, and reviewing results.
 

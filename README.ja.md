@@ -1,6 +1,6 @@
 # Multica
 
-[English](README.md) · [简体中文](README.zh.md) · 日本語
+[English](README.md) · [简体中文](README.zh.md) · 日本語 · [Português](README.pt-BR.md)
 
 Multica のカスタマイズ版は、AI コーディングエージェントにタスクを割り当て、進捗の確認や成果のレビューができるセルフホスト型のワークスペースです。
 

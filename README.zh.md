@@ -1,6 +1,6 @@
 # Multica
 
-[English](README.md) · 简体中文 · [日本語](README.ja.md)
+[English](README.md) · 简体中文 · [日本語](README.ja.md) · [Português](README.pt-BR.md)
 
 Multica 定制版是一个可自托管的协作工作区。你可以将任务分配给 AI 编码智能体，跟踪进度并审阅结果。
 
