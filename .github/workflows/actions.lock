@@ -23,6 +23,18 @@ workflows:
         - 'actions/setup-node@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
         - 'pnpm/action-setup@v4.3.0'
+    '.github/workflows/dockerhub-cleanup.yml':
+        - 'actions/checkout@v4.4.0'
+        - 'actions/setup-node@v4.4.0'
+        - 'docker/login-action@v3.7.0'
+    '.github/workflows/integrated-image.yml':
+        - 'actions/checkout@v4.4.0'
+        - 'actions/download-artifact@v4.3.0'
+        - 'actions/setup-node@v4.4.0'
+        - 'actions/upload-artifact@v4.6.2'
+        - 'docker/bake-action@v6.10.0'
+        - 'docker/login-action@v3.7.0'
+        - 'docker/setup-buildx-action@v3.12.0'
     '.github/workflows/migration-numbers.yml':
         - 'actions/checkout@v6.1.0'
     '.github/workflows/mobile-verify.yml':
@@ -101,6 +113,11 @@ dependencies:
         commit: 'sha1-1a275c3b69536ee54be43f2070a358922e12c8d4'
         owner_id: 6844498
         repo_id: 210310251
+    'docker/bake-action@v6.10.0':
+        ref: 'v6.10.0'
+        commit: 'sha1-5be5f02ff8819ecd3092ea6b2e6261c31774f2b4'
+        owner_id: 5429470
+        repo_id: 301684204
     'docker/build-push-action@v6.19.2':
         ref: 'v6.19.2'
         commit: 'sha1-10e90e3645eae34f1e60eeb005ba3a3d33f178e8'

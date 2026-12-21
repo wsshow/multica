@@ -36,7 +36,7 @@ jobs:
       version: ${{ steps.meta.outputs.version }}
       stable: ${{ steps.meta.outputs.stable }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Validate release and Docker Hub configuration
         id: meta
         env:
@@ -60,11 +60,11 @@ jobs:
           echo "stable=$stable" >> "$GITHUB_OUTPUT"
       - name: Verify Docker Hub login before compiling a release
         if: inputs.publish
-        uses: docker/login-action@v3
+        uses: docker/login-action@v3.7.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4.4.0
         with:
           node-version: 22
       - name: Verify packaging behavior and telemetry boundary
@@ -88,17 +88,17 @@ jobs:
       VERSION: ${{ needs.verify.outputs.version }}
       COMMIT: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v4.4.0
+      - uses: actions/setup-node@v4.4.0
         with:
           node-version: 22
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v3.12.0
         with:
           buildkitd-config-inline: |
             [worker.oci]
               max-parallelism = 1
       - name: Compile and assemble from the same source
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v6.10.0
         with:
           files: docker-bake.hcl
           targets: integrated
@@ -118,7 +118,7 @@ jobs:
         uses: ./.github/actions/setup-crane
       - name: Log in to Docker Hub
         if: inputs.publish
-        uses: docker/login-action@v3
+        uses: docker/login-action@v3.7.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -130,7 +130,7 @@ jobs:
         run: bash scripts/integrated-push.sh
       - name: Upload tested image digest
         if: inputs.publish
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: integrated-digest-${{ matrix.arch }}
           path: /tmp/integrated-digests/*
@@ -151,13 +151,13 @@ jobs:
       VERSION: ${{ needs.verify.outputs.version }}
       STABLE: ${{ needs.verify.outputs.stable }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4.3.0
         with:
           pattern: integrated-digest-*
           merge-multiple: true
           path: /tmp/integrated-digests
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: docker/setup-buildx-action@v3.12.0
+      - uses: docker/login-action@v3.7.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}

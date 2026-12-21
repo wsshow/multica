@@ -604,7 +604,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Publish the personal installer's release information
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

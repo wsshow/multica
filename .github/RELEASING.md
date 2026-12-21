@@ -59,6 +59,12 @@ by `server/pkg/agent/cli_compatibility.go`. Release labels and update comparison
 continue using `cli_version`. Review the compatibility value when importing
 upstream features; do not derive it from this edition's release number.
 
+Before tagging, run `gh actions-lock --no-fix` with the
+[GitHub Actions lockfile extension](https://github.com/github/gh-actions-lock).
+After upstream merges or changes to action references, run `gh actions-lock`
+and review and commit any workflow and lockfile updates before the image checks.
+The tag-only Release workflow includes steps that main CI does not invoke.
+
 Release from a reviewed commit on `main` by creating and pushing a new semantic
 version tag such as `v0.1.0`. The Release workflow intentionally has no manual
 trigger: a tag push is the only event that can publish binaries
