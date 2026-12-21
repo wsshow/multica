@@ -32,6 +32,7 @@ type Metrics struct {
 	RuntimeGonePublishedTotal Counter
 	RuntimeGonePublishErrors  Counter
 	RuntimeGoneReceivedTotal  Counter
+	HeartbeatDroppedTotal     Counter
 }
 
 var M = &Metrics{}

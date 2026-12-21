@@ -49,7 +49,7 @@ func CreateWorkspaceWithOwner(ctx context.Context, tx pgx.Tx, userID pgtype.UUID
 		return db.Workspace{}, fmt.Errorf("%w: %w", ErrAddWorkspaceOwner, err)
 	}
 	// Initial issue creation needs a populated status catalog as soon as the workspace is visible.
-	if err := issuestatus.Ensure(ctx, queries, workspace.ID); err != nil {
+	if err := issuestatus.EnsureNewWorkspace(ctx, queries, workspace.ID); err != nil {
 		return db.Workspace{}, fmt.Errorf("%w: %w", ErrSeedWorkspaceIssueStatus, err)
 	}
 	return workspace, nil

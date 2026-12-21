@@ -21,6 +21,9 @@ const h = vi.hoisted(() => ({
   navigation: { pathname: "/acme/issues", push: vi.fn() },
   toggleSidebar: vi.fn(),
   searchToggle: vi.fn(),
+  guest: false,
+  viewportWidth: 1280,
+  coarsePointer: false,
 }));
 
 vi.mock("@multica/core/chat", () => ({
@@ -35,7 +38,9 @@ vi.mock("@multica/core/issues/stores", () => ({
 vi.mock("@multica/core/modals", () => ({
   useModalStore: { getState: () => ({ modal: null }) },
 }));
+vi.mock("@multica/core/permissions", () => ({ useIsGuest: () => h.guest }));
 vi.mock("@multica/core/paths", () => ({
+  useCurrentWorkspace: () => ({ id: "ws-1" }),
   useWorkspacePaths: () => ({
     inbox: () => "/acme/inbox",
     chat: () => "/acme/chat",
@@ -84,6 +89,27 @@ function pressNewChat(target: EventTarget = document): boolean {
   return event.defaultPrevented;
 }
 
+const originalInnerWidth = window.innerWidth;
+const originalDesktopAPI = (window as { desktopAPI?: unknown }).desktopAPI;
+
+function syncViewport() {
+  Object.defineProperty(window, "innerWidth", {
+    configurable: true,
+    writable: true,
+    value: h.viewportWidth,
+  });
+  vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
+    matches: query === "(pointer: coarse)" ? h.coarsePointer : h.viewportWidth < 768,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }) as MediaQueryList);
+}
+
 beforeEach(() => {
   // Pin the platform: jsdom's user agent reports the host OS, so Command vs
   // Control would otherwise depend on where the suite runs.
@@ -92,10 +118,25 @@ beforeEach(() => {
   h.chat.isOpen = false;
   h.chat.activeSessionId = null;
   h.navigation.pathname = "/acme/issues";
+  h.guest = false;
+  h.viewportWidth = 1280;
+  h.coarsePointer = false;
+  syncViewport();
 });
 
 afterEach(() => {
+  Object.defineProperty(window, "innerWidth", {
+    configurable: true,
+    writable: true,
+    value: originalInnerWidth,
+  });
+  if (originalDesktopAPI === undefined) {
+    delete (window as { desktopAPI?: unknown }).desktopAPI;
+  } else {
+    (window as { desktopAPI?: unknown }).desktopAPI = originalDesktopAPI;
+  }
   configureShortcutPlatform(null);
+  vi.restoreAllMocks();
   vi.clearAllMocks();
 });
 
@@ -122,6 +163,16 @@ describe("chat toggle shortcut", () => {
     expect(getByTestId("composer").parentElement).toHaveAttribute("inert");
     pressCreate();
     expect(openCreateIssueWithPreference).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves C unclaimed for a guest, who cannot create issues (MUL-9420)", () => {
+    h.guest = true;
+    render(<GlobalShortcuts />);
+    const event = new KeyboardEvent("keydown", { key: "c", bubbles: true, cancelable: true });
+    document.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(openCreateIssueWithPreference).not.toHaveBeenCalled();
   });
 
   it("toggles the floating window and consumes the chord", () => {
@@ -158,6 +209,51 @@ describe("chat toggle shortcut", () => {
 
     expect(pressToggleChat()).toBe(false);
     expect(h.chat.toggle).not.toHaveBeenCalled();
+  });
+
+  it("leaves both chat chords alone for a guest, who has no floating chat", () => {
+    h.guest = true;
+    render(<GlobalShortcuts />);
+
+    expect(pressToggleChat()).toBe(false);
+    expect(pressNewChat()).toBe(false);
+    expect(h.chat.toggle).not.toHaveBeenCalled();
+    expect(h.chat.startNewChat).not.toHaveBeenCalled();
+  });
+
+  it("leaves both chat chords alone on wide touch viewports (>= md, coarse pointer)", () => {
+    h.viewportWidth = 951;
+    h.coarsePointer = true;
+    syncViewport();
+    render(<GlobalShortcuts />);
+
+    expect(pressToggleChat()).toBe(false);
+    expect(pressNewChat()).toBe(false);
+    expect(h.chat.toggle).not.toHaveBeenCalled();
+    expect(h.chat.startNewChat).not.toHaveBeenCalled();
+  });
+
+  it("keeps chat chords active in touch-primary Electron Desktop app (>= md, coarse pointer)", () => {
+    (window as { desktopAPI?: unknown }).desktopAPI = {};
+    h.viewportWidth = 1280;
+    h.coarsePointer = true;
+    syncViewport();
+    render(<GlobalShortcuts />);
+
+    expect(pressToggleChat()).toBe(true);
+    expect(pressNewChat()).toBe(true);
+    expect(h.chat.toggle).toHaveBeenCalledTimes(1);
+    expect(h.chat.startNewChat).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps chat chords active on portrait phones (< md, coarse pointer) where the FAB is present", () => {
+    h.viewportWidth = 390;
+    h.coarsePointer = true;
+    syncViewport();
+    render(<GlobalShortcuts />);
+
+    expect(pressToggleChat()).toBe(true);
+    expect(h.chat.toggle).toHaveBeenCalledTimes(1);
   });
 
   it("reads the preference at press time, not at mount", () => {

@@ -7,11 +7,13 @@ import type {
   WorkspaceSubscriptionSummary,
 } from "@multica/core/types";
 import {
+  discountedMinorAmount,
   hasActiveWorkspaceSeatCapacity,
   resolveAutopilotUsage,
   resolvePlanChangeTarget,
   yearlyPriceMonthlyEquivalent,
 } from "./billing-state";
+import { formatLaunchDiscountLabel } from "../../billing/launch-offer";
 
 const freeEntitlements: WorkspaceSubscriptionEntitlements = {
   workspaceId: "workspace-1",
@@ -99,15 +101,39 @@ describe("resolveAutopilotUsage", () => {
         false,
       ),
     ).toEqual({ kind: "unavailable" });
+  });
+
+  it("shows observed usage without ever reading the limit as reached", () => {
     expect(
       resolveAutopilotUsage(
         freeEntitlements,
         {
           ...quotaUsage,
           action: "observe",
-          total: quotaUsage.limit,
+          used: 9,
+          reserved: 0,
+          total: 9,
           reached: null,
         },
+        false,
+      ),
+    ).toEqual({
+      kind: "metered",
+      used: 9,
+      reserved: 0,
+      total: 9,
+      limit: 7,
+      progress: 100,
+      reached: false,
+      resetAt: "2030-02-01T00:00:00Z",
+    });
+  });
+
+  it("treats an enforced usage without a reached decision as unavailable", () => {
+    expect(
+      resolveAutopilotUsage(
+        freeEntitlements,
+        { ...quotaUsage, reached: null },
         false,
       ),
     ).toEqual({ kind: "unavailable" });
@@ -144,7 +170,10 @@ describe("billing subscription state", () => {
         purchaseSeats: false,
         changePlan: false,
         checkPlanChange: false,
+        purchaseAutopilotRuns: false,
+        startTrial: false,
       },
+      autopilotAddon: null,
       planChange: null,
       trial: null,
     } satisfies WorkspaceSubscriptionSummary;
@@ -186,7 +215,10 @@ describe("resolvePlanChangeTarget", () => {
       purchaseSeats: true,
       changePlan,
       checkPlanChange: false,
+      purchaseAutopilotRuns: false,
+      startTrial: false,
     },
+    autopilotAddon: null,
     planChange: null,
     trial: null,
   });
@@ -233,5 +265,28 @@ describe("yearlyPriceMonthlyEquivalent", () => {
         intervalCount: 1,
       }),
     ).toBeNull();
+  });
+});
+
+describe("discountedMinorAmount", () => {
+  it("computes minor-unit discounted amounts for valid percentages", () => {
+    expect(discountedMinorAmount(1200, 30)).toBe(840);
+    expect(discountedMinorAmount(2400, 30)).toBe(1680);
+    expect(discountedMinorAmount(1200, 20)).toBe(960);
+  });
+
+  it("returns null for out-of-range discounts", () => {
+    expect(discountedMinorAmount(1200, 0)).toBeNull();
+    expect(discountedMinorAmount(1200, 100)).toBeNull();
+    expect(discountedMinorAmount(1200, -10)).toBeNull();
+  });
+});
+
+describe("formatLaunchDiscountLabel", () => {
+  it("uses Chinese zhe notation for clean discounts and falls back otherwise", () => {
+    expect(formatLaunchDiscountLabel(30, "zh-Hans", "优惠 30%")).toBe("7 折");
+    expect(formatLaunchDiscountLabel(25, "zh-Hant", "優惠 25%")).toBe("7.5 折");
+    expect(formatLaunchDiscountLabel(33.33, "zh-Hans", "优惠 33.33%")).toBe("优惠 33.33%");
+    expect(formatLaunchDiscountLabel(30, "en", "30% off")).toBe("30% off");
   });
 });

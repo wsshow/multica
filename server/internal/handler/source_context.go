@@ -15,6 +15,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/multica-ai/multica/server/internal/fieldlimit"
 	"github.com/multica-ai/multica/server/internal/logger"
 	obsmetrics "github.com/multica-ai/multica/server/internal/metrics"
 	"github.com/multica-ai/multica/server/internal/projectaccess"
@@ -254,6 +255,12 @@ func (h *Handler) issueSourceContextDetail(ctx context.Context, issue db.Issue, 
 	if err != nil {
 		return nil, err
 	}
+	return h.sourceContextDetailForRow(ctx, issue, hidden, row)
+}
+
+// sourceContextDetailForRow is issueSourceContextDetail for the issue's
+// source context row already read.
+func (h *Handler) sourceContextDetailForRow(ctx context.Context, issue db.Issue, hidden projectaccess.Hidden, row db.IssueSourceContext) (*sourceContextDetailResponse, error) {
 	var captured service.SourceContextSnapshot
 	if err := json.Unmarshal(row.Snapshot, &captured); err != nil {
 		return nil, fmt.Errorf("decode source context snapshot: %w", err)
@@ -478,7 +485,8 @@ func (h *Handler) CreateCommentSubIssue(w http.ResponseWriter, r *http.Request) 
 	if !ok {
 		return
 	}
-	if _, ok := h.workspaceMember(w, r, workspaceID); !ok {
+	member, ok := h.workspaceMember(w, r, workspaceID)
+	if !ok {
 		return
 	}
 	userID, ok := requireUserID(w, r)
@@ -564,6 +572,20 @@ func (h *Handler) CreateCommentSubIssue(w http.ResponseWriter, r *http.Request) 
 	default:
 		writeError(w, http.StatusBadRequest, "mode must be manual or agent")
 		return
+	}
+	// Copying the source attachments stores new bytes, so it is checked like
+	// an upload, before the sub-issue or any copy exists.
+	var copyBytes int64
+	for _, row := range build.Rows {
+		copyBytes += row.SizeBytes
+	}
+	if copyBytes > 0 {
+		if err := h.storageQuota().Admit(r.Context(), wsUUID, copyBytes, service.StorageSourceSubIssue); err != nil {
+			if !writeStorageLimitReached(w, err, !projectaccess.IsGuestRole(member.Role)) {
+				writeError(w, http.StatusInternalServerError, "failed to check attachment storage")
+			}
+			return
+		}
 	}
 	contextID := dbid.NewV7()
 	capture, objectKeys, err := h.cloneSourceContext(r.Context(), wsUUID, userUUID, contextID, build)
@@ -778,7 +800,8 @@ func (h *Handler) createManualCommentSubIssue(w http.ResponseWriter, r *http.Req
 		AllowDuplicate: input.AllowDuplicate, SourceContext: &capture,
 		PRAutoCompleteDisabled: input.PRAutoCompleteDisabled,
 	}, service.IssueCreateOpts{
-		ActorID: util.UUIDToString(userID),
+		ActorID:     util.UUIDToString(userID),
+		SuppressRun: input.SuppressRun,
 		BroadcastPayload: func(issue db.Issue, _ []db.Attachment, labels []db.IssueLabel) map[string]any {
 			response := issueToResponse(issue, prefix)
 			labelResponses := labelsToResponse(labels)
@@ -793,6 +816,7 @@ func (h *Handler) createManualCommentSubIssue(w http.ResponseWriter, r *http.Req
 	h.fillStatusCategory(r.Context(), workspaceID, projectaccess.Hidden{}, &response)
 	labelResponses := labelsToResponse(result.Labels)
 	response.Labels = &labelResponses
+	response.RunOutcome = h.createIssueRunOutcome(r, result.Issue, result.AssignedTaskID, input.SuppressRun, "member", uuidToString(userID), uuidToString(workspaceID))
 	slog.Info("sub-issue created from captured comment", append(sourceContextAuditAttrs(r, capture.ID, capture.Snapshot.SourceIssue.ID, capture.Snapshot.AnchorCommentID, userID, "manual", limits, "success"), "target_issue_id", uuidToString(result.Issue.ID))...)
 	if input.PRAutoCompleteDisabled {
 		h.recordPRAutoCompleteActivity(r.Context(), result.Issue, "member", uuidToString(userID), true)
@@ -931,7 +955,11 @@ func (h *Handler) writeSourceContextError(w http.ResponseWriter, err error, limi
 	code := "source_context_capture_failed"
 	message := "failed to capture source context"
 	var propertyErr *service.IssuePropertyValidationError
+	var tooLong *fieldlimit.TooLongError
 	switch {
+	case errors.As(err, &tooLong):
+		writeFieldTooLong(w, tooLong)
+		return
 	case errors.Is(err, service.ErrSourceContextChanged):
 		status, code = http.StatusConflict, "source_context_changed"
 		message = err.Error()

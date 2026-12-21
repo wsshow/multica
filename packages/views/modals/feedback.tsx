@@ -51,11 +51,15 @@ ${incomingInitialMessage}`;
 }
 
 export function FeedbackModal({
+  open = true,
   onClose,
+  onOpenChangeComplete,
   data,
   initialMessage,
 }: {
+  open?: boolean;
   onClose: () => void;
+  onOpenChangeComplete?: (open: boolean) => void;
   data?: Record<string, unknown> | null;
   initialMessage?: string;
 }) {
@@ -142,7 +146,11 @@ export function FeedbackModal({
   };
 
   return (
-    <Dialog open onOpenChange={(v) => !v && onClose()}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => !v && onClose()}
+      onOpenChangeComplete={onOpenChangeComplete}
+    >
       <DialogContent className="sm:max-w-2xl !h-[28rem] p-0 gap-0 flex flex-col overflow-hidden">
         <DialogHeader className="px-5 pt-4 pb-2 shrink-0">
           <DialogTitle>{t(($) => $.feedback.title)}</DialogTitle>
@@ -175,6 +183,8 @@ export function FeedbackModal({
               onUploadingChange={uploadGate.onUploadingChange}
               onSubmit={handleSubmit}
               debounceMs={150}
+              disableMentions
+              disableSkills
               showBubbleMenu={false}
               className="px-3 py-2"
             />
@@ -205,7 +215,6 @@ export function FeedbackModal({
                 shortcut={sendShortcut}
                 decorative
                 className="ml-1"
-                keyClassName="border-background/30 bg-background/15 text-primary-foreground shadow-none"
               />
             ) : null}
           </Button>

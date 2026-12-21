@@ -26,7 +26,7 @@ func LocalAuthRateLimit(limit int, trustedProxies []*net.IPNet) func(http.Handle
 	limiter := newMemorySlidingWindowRateLimiter(SlidingWindowRateLimit{Limit: limit, Window: time.Minute})
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			key := middleware.RateLimitClientIP(r, trustedProxies)
+			key := middleware.ClientIP(r, trustedProxies)
 			if !limiter.Allow(r.Context(), key) {
 				retryAfter := max(1, int(slidingWindowLimiterRetryAfter(r.Context(), limiter, key).Round(time.Second)/time.Second))
 				w.Header().Set("Retry-After", strconv.Itoa(retryAfter))
