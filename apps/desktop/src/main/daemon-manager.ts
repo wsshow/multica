@@ -581,7 +581,10 @@ async function resolveActiveProfile(): Promise<ActiveProfile | null> {
   const cfg = await readProfileConfig(name);
 
   if (cfg.server_url !== target || (targetAppBaseUrl && cfg.app_url !== targetAppBaseUrl)) {
-    await patchProfileConfig(name, { server_url: target, app_url: targetAppBaseUrl }, "auth");
+    await patchProfileConfig(name, {
+      server_url: target,
+      ...(targetAppBaseUrl ? { app_url: targetAppBaseUrl } : {}),
+    }, "auth");
     console.log(`[daemon] initialized profile "${name}" → ${target}`);
   }
 
