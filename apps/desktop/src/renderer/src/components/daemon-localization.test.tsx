@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "@multica/core/i18n/react";
+import { configureDeploymentLinks } from "@multica/core/platform/deployment-links";
 import { RESOURCES } from "@multica/views/locales";
 import type { DaemonStatus } from "../../../shared/daemon-types";
 import { DaemonPanel } from "./daemon-panel";
@@ -82,11 +83,17 @@ describe("Desktop daemon localization with real zh-Hans resources", () => {
     expect(screen.getByRole("button", { name: "复制诊断信息" })).toBeInTheDocument();
   });
 
-  it("surfaces a missing CLI without opening Advanced", async () => {
+  afterEach(() => configureDeploymentLinks({}));
+
+  it.each([false, true])("surfaces a missing CLI before Advanced with docs configured: %s", async (withDocs) => {
+    configureDeploymentLinks(withDocs ? { docsUrl: "https://docs.example.test" } : {});
     installDaemonAPI({ state: "stopped" });
     vi.mocked(window.daemonAPI.isCliInstalled).mockResolvedValue(false);
     renderInSimplifiedChinese(<DaemonSettingsTab />);
-    expect(await screen.findByRole("button", { name: "安装指南" })).toBeInTheDocument();
+    expect(await screen.findByText(/未找到 multica CLI/)).toBeVisible();
+    const guide = screen.queryByRole("button", { name: "安装指南" });
+    if (withDocs) expect(guide).toBeVisible();
+    else expect(guide).toBeNull();
   });
 
   it("saves the active Codex profile without restarting during a run", async () => {
