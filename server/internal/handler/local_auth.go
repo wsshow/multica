@@ -92,6 +92,9 @@ func (h *Handler) LoginLocalAuth(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) issueLocalLoginResponse(w http.ResponseWriter, r *http.Request, user db.User) {
+	if h.requireSecondFactorForLogin(w, r, user, firstFactorPassword) {
+		return
+	}
 	token, err := h.issueJWT(user)
 	if errors.Is(err, auth.ErrTemporarilyDisabledUser) {
 		writeError(w, http.StatusForbidden, auth.TemporarilyDisabledUserError)

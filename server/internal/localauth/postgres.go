@@ -66,7 +66,7 @@ func (s *PostgresStore) CreateOwner(ctx context.Context, username, passwordHash 
 	}); err != nil {
 		return db.User{}, err
 	}
-	user, err = queries.MarkUserOnboarded(ctx, user.ID)
+	user, err = queries.MarkUserOnboarded(ctx, db.MarkUserOnboardedParams{ID: user.ID})
 	if err != nil {
 		return db.User{}, err
 	}

@@ -136,6 +136,8 @@ make selfhost
 
 ## Kubernetes deployment (alternative)
 
+For multiple backend replicas, set a valid `REDIS_URL` in `multica-secrets` so every replica shares realtime events. Without it the backend pods refuse to start.
+
 Use the source chart at [deploy/helm/multica](deploy/helm/multica/). Publish customized images to your own registry, or import locally built images into every cluster node. A Docker image available on your workstation is not automatically available to Kubernetes.
 
 Create the namespace and the Secret documented in [values.yaml](deploy/helm/multica/values.yaml), then:

@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    pool: "vmThreads",
+    vmMemoryLimit: "512MB",
     globals: true,
     // Leave CPU headroom for jsdom commits and animation frames in CI.
     maxWorkers: process.env.CI ? 2 : undefined,
