@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast, Toaster } from "sonner";
 import { api } from "@multica/core/api";
+import { configureDeploymentLinks } from "@multica/core/platform/deployment-links";
 import { configStore } from "@multica/core/config";
 import { BILLING_WORKSPACE_SUBSCRIPTIONS_FLAG } from "@multica/core/feature-flags";
 import { EMPTY_AUTOPILOT_FILTERS, useAutopilotsViewStore } from "@multica/core/autopilots/stores";
@@ -407,7 +408,10 @@ describe("Routines", () => {
 });
 
 describe("Follow-ups", () => {
+  afterEach(() => configureDeploymentLinks({}));
+
   it("shows guidance without a create action when there are no follow-ups", async () => {
+    configureDeploymentLinks({ docsUrl: "https://docs.example.test/docs" });
     mount(FOLLOWUPS);
 
     const intro = await screen.findByRole("region", { name: "Bring agents back at the right moment" });
