@@ -133,7 +133,7 @@ request is ambiguous, ask before acting.
 <Steps>
 <Step>
 
-点侧边栏顶部的**新建任务**（快捷键 `C`）。默认的智能体模式下不用填标题：在**创建者**中选择 Engineer，把需求直接写进描述，标题在创建时自动生成；也可以切换到手动模式，自行填写标题和内容。描述：
+点击应用导航栏顶部的 **新建任务**（快捷键 `C`）。在顶部的 **指派给** 中选择 **Engineer**，标题可以留空由系统自动总结，直接把需求写进正文：
 
 ```text
 Work in the personal-website repository registered in this workspace.
@@ -166,7 +166,7 @@ Open a pull request when it is ready.
 
 这条描述里有三类信息：约束（从指定模板开始）、内容要求（逐条列出）、留白（风格交给 Engineer 分析）。要求写意图和边界，实现方式留给智能体。
 
-![新建任务的智能体模式，创建者已选 Engineer](/images/docs/tutorial-new-issue-agent-mode.webp)
+![新建任务对话框，已指派给 Engineer](/images/docs/tutorial-new-issue-agent-mode.webp)
 
 </Step>
 <Step>
@@ -353,7 +353,7 @@ Skill 是给智能体的知识包：一个 `SKILL.md` 加上可选的支持文�
 
 给小队一件完整的工作：把网站改成通用模板——真实姓名换成占位的摄影师名字，真实邮箱换成 `hello@example.com`，布局和内容结构不动。这次任务不用自己写：在聊天里把需求说给 Lead，用**通过智能体创建**直接创建，负责人是小队。小队和智能体、成员一样，可以出现在任何负责人位置：
 
-![在聊天中用"通过智能体创建"新建任务](/images/docs/tutorial-create-with-agent.webp)
+按 `C` 打开 **新建任务**，在顶部 **指派给** 中选择 **Website Team**，输入需求提交。小队和个人、单个智能体一样，可以出现在任何负责人位置。
 
 生成的任务里，需求已经被整理成结构化描述；标题旁的徽章显示队长已经接手：
 
@@ -406,7 +406,7 @@ Skill 是给智能体的知识包：一个 `SKILL.md` 加上可选的支持文�
 
 ## 多人协作
 
-到这里，工作区里的人类成员始终只有你一个。**设置 → 成员**里用邮箱邀请其他人加入，他们和你一样创建任务、@ 智能体、加入小队，多个人和多个智能体在同一批任务上协同：
+到目前为止，工作区里的人类成员只有你一个。点击 **团队** 面板顶部的 **邀请成员** 图标，或打开 **设置 → 成员**，即可通过邮箱邀请协作者。支持选择 **成员**、**管理员**，或仅限特定共享项目的 **访客（Guest）** 角色（在 Multica Cloud 上，访客需要 Business 或 Scale 套餐，不占席位，见[套餐与计费](/billing)）：
 
 ![用邮箱邀请成员加入工作区](/images/docs/tutorial-invite-member.webp)
 

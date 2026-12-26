@@ -7,7 +7,7 @@ import (
 
 // CLICompatibilityVersion tracks implemented upstream CLI contracts, independently
 // of this edition's release version. Review it when importing upstream features.
-const CLICompatibilityVersion = "0.17.1"
+const CLICompatibilityVersion = "0.17.4"
 
 func RuntimeCLICompatibilityVersion(metadata []byte) string {
 	var values map[string]any

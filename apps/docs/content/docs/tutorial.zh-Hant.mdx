@@ -133,7 +133,7 @@ request is ambiguous, ask before acting.
 <Steps>
 <Step>
 
-點側邊欄頂部的**新建任務**（快捷鍵 `C`）。預設的 AI 代理模式下不用填標題：在**建立者**中選擇 Engineer，把需求直接寫進描述，標題在建立時自動生成；也可以切換到手動模式，自行填寫標題和內容。描述：
+點擊應用導覽欄頂部的 **新建任務**（快速鍵 `C`）。在頂部的 **指派給** 中選擇 **Engineer**，標題可留空由系統自動總結，直接把需求寫進描述：
 
 ```text
 Work in the personal-website repository registered in this workspace.
@@ -166,7 +166,7 @@ Open a pull request when it is ready.
 
 這條描述裡有三類資訊：約束（從指定模板開始）、內容要求（逐條列出）、留白（風格交給 Engineer 分析）。要求寫意圖和邊界，實現方式留給 AI 代理。
 
-![新建任務的 AI 代理模式，建立者已選 Engineer](/images/docs/tutorial-new-issue-agent-mode.webp)
+![新建任務對話框，已指派給 Engineer](/images/docs/tutorial-new-issue-agent-mode.webp)
 
 </Step>
 <Step>
@@ -353,7 +353,7 @@ Skill 是給 AI 代理的知識包：一個 `SKILL.md` 加上可選的支援檔�
 
 給小隊一件完整的工作：把網站改成通用模板——真實姓名換成佔位的攝影師名字，真實信箱換成 `hello@example.com`，佈局和內容結構不動。這次任務不用自己寫：在聊天裡把需求說給 Lead，用**透過 AI 代理建立**直接建立，負責人是小隊。小隊和 AI 代理、成員一樣，可以出現在任何負責人位置：
 
-![在聊天中用"透過 AI 代理建立"新建任務](/images/docs/tutorial-create-with-agent.webp)
+按 `C` 開啟 **新建任務**，在頂部 **指派給** 選擇 **Website Team** 並描述需求。小隊與個人、單一代理一樣，可以出現在任何負責人位置。
 
 生成的任務裡，需求已經被整理成結構化描述；標題旁的徽章顯示隊長已經接手：
 
@@ -406,7 +406,7 @@ Skill 是給 AI 代理的知識包：一個 `SKILL.md` 加上可選的支援檔�
 
 ## 多人協作
 
-到這裡，工作區裡的人類成員始終只有你一個。**設定 → 成員**裡用信箱邀請其他人加入，他們和你一樣建立任務、@ AI 代理、加入小隊，多個人和多個 AI 代理在同一批任務上協同：
+到目前為止，工作區裡的人類成員只有你一人。點擊 **團隊** 面板頂部的 **邀請成員** 圖示，或開啟 **設定 → 成員**，即可透過電子郵件邀請協作者。支援選擇 **成員**、**管理員**，或僅限特定共享專案的 **訪客（Guest）** 角色（在 Multica Cloud 上，訪客需要 Business 或 Scale 套餐，不佔席位，見[套餐與計費](/billing)）：
 
 ![用信箱邀請成員加入工作區](/images/docs/tutorial-invite-member.webp)
 

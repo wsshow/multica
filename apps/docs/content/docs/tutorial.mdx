@@ -133,7 +133,7 @@ The site starts from shadcn's official template: the template already brings the
 <Steps>
 <Step>
 
-Click **New Issue** at the top of the sidebar (shortcut `C`). In the default agent mode there is no title to fill in: select Engineer under **Created by** and write the requirements straight into the description; the title is generated on creation. You can also switch to manual mode and write the title and body yourself. The description:
+Click **New issue** at the top of the app rail (shortcut `C`). Pick **Engineer** under **Assign to** at the top, leave the title blank so Multica generates one automatically, and write your requirements directly into the description:
 
 ```text
 Work in the personal-website repository registered in this workspace.
@@ -166,7 +166,7 @@ Open a pull request when it is ready.
 
 The description carries three kinds of information: constraints (start from the specified template), content requirements (listed item by item), and open space (the style is left to Engineer to work out). Write the intent and the boundaries; leave the implementation to the agent.
 
-![Agent mode in the new issue dialog, with Engineer selected as the creator](/images/docs/tutorial-new-issue-agent-mode.webp)
+![New issue dialog with Engineer assigned](/images/docs/tutorial-new-issue-agent-mode.webp)
 
 </Step>
 <Step>
@@ -353,7 +353,7 @@ Read the files of a third-party skill before importing it: Multica does not sand
 
 Give the squad a complete piece of work: turn the site into a generic template — replace the real name with a placeholder photographer name and the real email with `hello@example.com`, leaving layout and content structure untouched. This issue does not have to be written by hand: describe the requirement to Lead in Chat and create it with **Create with agent**, assigned to the squad. A squad, like an agent or a member, can appear anywhere an assignee can:
 
-![Creating an issue from a conversation with Create with agent](/images/docs/tutorial-create-with-agent.webp)
+Press `C` to open **New issue**, pick **Website Team** under **Assign to**, and describe the request. A squad works anywhere an individual assignee does.
 
 In the generated issue, the requirement is already organized into a structured description, and the badge next to the title shows the leader has taken it:
 
@@ -406,7 +406,7 @@ Triggers support webhooks in addition to schedules, and the executor can also po
 
 ## Working with other people
 
-So far you have been the only human member of the workspace. Under **Settings → Members**, invite others by email; they create issues, @-mention agents, and join squads the same way you do, with several people and several agents working together on the same set of issues:
+So far you have been the only human in the workspace. Click the **Invite member** icon in the **Team** panel header — or open **Settings → Members** — to invite teammates by email. Choose **Member**, **Admin**, or a project-scoped **Guest** (scoped only to shared projects; on Multica Cloud, guests need the Business or Scale plan and don't take a seat, see [Plans and billing](/billing)):
 
 ![Inviting a member to the workspace by email](/images/docs/tutorial-invite-member.webp)
 

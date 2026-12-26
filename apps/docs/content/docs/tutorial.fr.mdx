@@ -133,7 +133,7 @@ Le site part du modèle officiel de shadcn : le modèle apporte déjà la stack 
 <Steps>
 <Step>
 
-Cliquez sur **Nouvelle tâche** en haut de la barre latérale (raccourci `C`). Dans le mode agent par défaut, il n'y a pas de titre à saisir — sélectionnez Engineer sous **Créé par** et écrivez directement les exigences dans la description ; le titre est généré à la création. Vous pouvez aussi passer en mode manuel et rédiger vous-même le titre et le corps. La description :
+Cliquez sur **Nouvelle tâche** en haut de la barre de navigation (raccourci `C`). Choisissez **Engineer** sous **Assigner à** en haut, laissez le titre vide pour qu'il soit généré automatiquement et décrivez le besoin directement dans la description :
 
 ```text
 Work in the personal-website repository registered in this workspace.
@@ -166,7 +166,7 @@ Open a pull request when it is ready.
 
 La description contient trois types d'informations : des contraintes (partir du modèle indiqué), des exigences de contenu (listées point par point) et une marge de liberté (le style est laissé à l'appréciation d'Engineer). Écrivez l'intention et les limites ; laissez la mise en œuvre à l'agent.
 
-![Le mode agent dans la boîte de dialogue Nouvelle tâche, avec Engineer sélectionné comme créateur](/images/docs/tutorial-new-issue-agent-mode.webp)
+![Fenêtre Nouvelle tâche avec Engineer assigné](/images/docs/tutorial-new-issue-agent-mode.webp)
 
 </Step>
 <Step>
@@ -353,7 +353,7 @@ Lisez les fichiers d'un skill tiers avant de l'importer : Multica ne les isole p
 
 Confiez au squad un travail complet : transformer le site en modèle générique — remplacer le vrai nom par un nom de photographe fictif et la vraie adresse e-mail par `hello@example.com`, sans toucher à la mise en page ni à la structure du contenu. Cette tâche n'a pas besoin d'être rédigée à la main : décrivez le besoin à Lead dans Discussion et créez-la avec **Créer avec un agent**, en l'assignant au squad — un squad, comme un agent ou un membre, peut apparaître partout où un assigné est possible :
 
-![Créer une tâche depuis une conversation avec Créer avec un agent](/images/docs/tutorial-create-with-agent.webp)
+Appuyez sur `C` pour ouvrir **Nouvelle tâche**, choisissez **Website Team** sous **Assigner à** et décrivez le besoin. Un squad s'utilise partout où un responsable peut être assigné.
 
 Dans la tâche générée, le besoin est déjà organisé en une description structurée, et le badge à côté du titre montre que le chef l'a prise en charge :
 
@@ -406,7 +406,7 @@ Les déclencheurs prennent en charge les webhooks en plus des planifications, et
 
 ## Travailler avec d'autres personnes
 
-Jusqu'ici, vous étiez le seul membre humain de l'espace de travail. Dans **Paramètres → Membres**, invitez d'autres personnes par e-mail ; elles créent des tâches, @mentionnent des agents et rejoignent des squads comme vous — plusieurs personnes et plusieurs agents travaillent ensemble sur le même ensemble de tâches :
+Jusqu'ici, vous étiez le seul humain de l'espace de travail. Cliquez sur l'icône **Inviter un membre** en haut du panneau **Équipe** — ou ouvrez **Paramètres → Membres** — pour inviter des collègues par e-mail avec le rôle **Membre**, **Admin** ou **Invité** (limité aux projets partagés ; sur Multica Cloud, les invités nécessitent le forfait Business ou Scale et n'occupent pas de siège, voir [Forfaits et facturation](/billing)) :
 
 ![Inviter un membre dans l'espace de travail par e-mail](/images/docs/tutorial-invite-member.webp)
 

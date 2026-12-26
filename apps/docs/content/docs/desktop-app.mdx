@@ -36,11 +36,15 @@ The Compose example binds host ports to `127.0.0.1`. For remote access, use a TL
 
 Desktop reuses the shared web pages and maintains tabs per workspace. After sign-in it starts its bundled customized CLI in a profile scoped to the configured API. It does not select a system CLI or download an upstream replacement. Agent tools, their authentication, and their model quota remain external requirements. Settings show daemon status and logs.
 
+By default, navigating to a resource opens it only once in the current workspace; explicitly choosing **Open in new tab** from a doc menu or a doc tab's context menu creates and activates a new tab for that doc (while **Open in new window** focuses an existing standalone window for the same doc). Tabs can be reordered, pinned, and closed, and each keeps its own forward/back history and scroll position. Pinned tabs sit at the left end and have no close button; unpin a tab to close it. Opening another page from a pinned tab opens a new tab, and the pinned tab stays where it is. Clicking or pasting an app link for this deployment opens it directly in a tab instead of jumping to the browser. Use `⌘T` (`Ctrl+T`) to open a new tab, `⇧⌘T` (`Ctrl+Shift+T`) to reopen the last closed tab in the current workspace, and `⇧⌘N` (`Ctrl+Shift+N`) to open a new workspace window; the native application menu exposes these actions along with navigation, settings, updates, and the local daemon monitor.
+
 Switching between Board, List, Table, Swimlane, and Gantt in a tab also keeps each view's latest scroll position, including the board's horizontal position and scrolling within its columns.
 
 Logging out clears every tab saved on the machine, so the next person to sign in never sees pages left behind by the previous account.
 
 <DesktopTabsDemo />
+
+Desktop asks before quitting. On Windows and Linux this includes closing the last window. By default the daemon keeps working in the background. With **Auto-stop on quit** enabled, quitting interrupts active runs and pauses environment management, though services may keep running. When this device is idle, you can choose **Don’t ask when idle** to skip future idle prompts. Active runs, active environments and unknown activity always trigger confirmation and defer automatic installation on Windows.
 
 ## Operator-owned update sources
 

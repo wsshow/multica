@@ -3,6 +3,16 @@
 Versions in this file belong to this customized edition. See
 [the source version mapping](docs/version-mapping.md) for upstream provenance.
 
+## Unreleased
+
+- Merge official [v0.17.4](https://github.com/multica-ai/multica/releases/tag/v0.17.4)
+  (`62f74502cde24882c5cced6ee8d96310112c1274`), including 359 commits since v0.17.1.
+  This adds project member chats, storage cleanup previews, desktop quit
+  confirmation and two-step verification, including for local password sign-in.
+- Advertise CLI compatibility 0.17.4. Keep the customized package versions
+  and existing migrations. Apply upstream migrations 964, 965 and 992 as
+  1055, 1056 and 1057 respectively.
+
 ## 0.1.8 — 2026-12-21
 
 - Configure personal deployments with the interactive setup wizard, including

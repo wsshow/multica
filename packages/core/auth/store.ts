@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { User, StorageAdapter } from "../types";
+import type { PasskeySignInAnswer, User, StorageAdapter, TwoFactorVerification } from "../types";
 import { identify as identifyAnalytics, resetAnalytics } from "../analytics";
 import type { ApiClient, LoginResponse, SessionEndReason } from "../api/client";
 import { setCurrentWorkspace } from "../platform/workspace-storage";
@@ -47,9 +47,19 @@ export interface AuthState {
 
   retryAuthentication: () => void;
   sendCode: (email: string) => Promise<void>;
+  /**
+   * `verifyCode` and `loginWithGoogle` reject without signing anyone in when
+   * the account has two-step verification on. Read the challenge off that
+   * rejection with `twoFactorChallengeFromError` (`@multica/core/two-factor`)
+   * and finish with `completeTwoFactor`.
+   */
   verifyCode: (email: string, code: string) => Promise<User>;
   loginWithPassword: (username: string, password: string, setupCode?: string) => Promise<User>;
   loginWithGoogle: (code: string, redirectUri: string) => Promise<User>;
+  /** Answers the second step and signs in exactly as the first step would have. */
+  completeTwoFactor: (challenge: string, proof: TwoFactorVerification) => Promise<User>;
+  /** Signs in with a passkey's answer alone; it takes no second step. */
+  loginWithPasskey: (answer: PasskeySignInAnswer) => Promise<User>;
   loginWithToken: (token: string) => Promise<User>;
   logout: () => void;
   sessionExpired: (reason?: SessionEndReason) => void;
@@ -61,21 +71,20 @@ export function createAuthStore(options: AuthStoreOptions) {
   const { api, storage, onLogin, onLogout, onSessionExpired, cookieAuth } =
     options;
 
-  const applyLogin = (
-    { token, user }: LoginResponse,
-    set: (state: Partial<AuthState>) => void,
-  ): User => {
+  // Every way of signing in with fresh credentials ends the same way.
+  function startSession({ token, user }: LoginResponse): User {
     if (!cookieAuth) {
+      // Token mode: persist for Electron / legacy.
       storage.setItem("multica_token", token);
       api.setToken(token);
     }
     onLogin?.();
     identifyAnalytics(user.id, { email: user.email, name: user.name });
-    set({ user, isLoading: false, status: "authenticated", expired: false, accessNotAllowed: false });
+    store.setState({ user, isLoading: false, status: "authenticated", expired: false, accessNotAllowed: false });
     return user;
-  };
+  }
 
-  return create<AuthState>((set, get) => ({
+  const store = create<AuthState>((set, get) => ({
     user: null,
     isLoading: true,
     status: "authenticating",
@@ -96,13 +105,19 @@ export function createAuthStore(options: AuthStoreOptions) {
     },
 
     verifyCode: async (email: string, code: string) =>
-      applyLogin(await api.verifyCode(email, code), set),
+      startSession(await api.verifyCode(email, code)),
 
     loginWithPassword: async (username, password, setupCode) =>
-      applyLogin(await api.loginWithPassword(username, password, setupCode), set),
+      startSession(await api.loginWithPassword(username, password, setupCode)),
 
     loginWithGoogle: async (code: string, redirectUri: string) =>
-      applyLogin(await api.googleLogin(code, redirectUri), set),
+      startSession(await api.googleLogin(code, redirectUri)),
+
+    completeTwoFactor: async (challenge: string, proof: TwoFactorVerification) =>
+      startSession(await api.verifyTwoFactorLogin({ challenge, ...proof })),
+
+    loginWithPasskey: async (answer: PasskeySignInAnswer) =>
+      startSession(await api.completePasskeyLogin(answer)),
 
     loginWithToken: async (token: string) => {
       storage.setItem("multica_token", token);
@@ -204,4 +219,6 @@ export function createAuthStore(options: AuthStoreOptions) {
       set({ user, isLoading: false, status: "authenticated", expired: false, accessNotAllowed: false });
     },
   }));
+
+  return store;
 }
