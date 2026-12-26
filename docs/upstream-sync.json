@@ -235,15 +235,22 @@
   },
   "cli_compatibility_version": "0.17.4",
   "verification": {
-    "status": "pending_pr_ci",
+    "status": "tracked_in_pr",
     "local_static_checks": [
       "make sqlc",
       "git diff --check"
+    ],
+    "checks": "https://github.com/wsshow/multica/pull/9/checks",
+    "remote_checks": [
+      "Migration numbers, sqlc, backend migrations, all handler shards, Go vulnerability scan, mobile, docs and E2E passed on d9fea60d1. See the PR for the complete results after frontend corrections.",
+      "Verified password-to-second-factor navigation in a CI browser with simulated responses. Screenshots attached to PR #9."
     ]
   },
   "api_behavior": "Use the advertised compatibility version for runtime gates and keep cli_version for updates and display.",
   "post_merge_adjustments": [
-    "Regenerate sqlc after ordering the new migrations."
+    "Regenerate sqlc after ordering the new migrations.",
+    "Supply the onboarding parameter object during personal setup and skip daemon quit confirmation before initial connection.",
+    "Use optional deployment links for the desktop update card and the new views. Isolate input OTP timers and limit the longer deadline to the full contrast scan."
   ],
   "outbound_review": [
     "Keep billing hooks, crash reporting, metrics and realtime health inert. Retain optional, operator-configured desktop update and help URLs."
