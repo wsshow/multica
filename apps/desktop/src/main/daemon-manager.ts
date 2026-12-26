@@ -2054,7 +2054,8 @@ export function setupDaemonManager(
   });
   app.on("before-quit", (event) => {
     // The Windows updater registers first and owns its pending or approved quit.
-    if (event.defaultPrevented) return;
+    // First connection relaunches before a daemon profile exists.
+    if (event.defaultPrevented || !targetApiBaseUrl) return;
     if (desiredRunningBeforeUpdateStop !== null) {
       setDesiredDaemonRunning(false);
       stopPolling();

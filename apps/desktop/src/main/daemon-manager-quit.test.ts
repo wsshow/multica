@@ -107,6 +107,15 @@ describe("desktop daemon lifecycle", () => {
   });
   afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
+  it("allows the first connection to relaunch before a server is configured", async () => {
+    const { setupDaemonManager } = await import("./daemon-manager");
+    setupDaemonManager(() => null);
+    const event = { preventDefault: vi.fn() };
+    context.beforeQuit!(event);
+    expect(event.preventDefault).not.toHaveBeenCalled();
+    expect(context.dialog).not.toHaveBeenCalled();
+  });
+
   it("pins its child process and profile to the desktop's configured server", async () => {
     vi.stubEnv("MULTICA_SERVER_URL", "https://other.example.test");
     vi.stubEnv("MULTICA_APP_URL", "https://other-app.example.test");
