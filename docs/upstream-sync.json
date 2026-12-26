@@ -8,9 +8,9 @@
   "previous_upstream_commit": "bfdc2dcd86e9fbc7831f6d7e42c570aa1a876f5b",
   "customized_parent": "44e04c8e6fa346d2714e6ccc5da2220e45b694a7",
   "customized_release_before_sync": "v0.1.8",
-  "customized_release_after_sync": null,
+  "customized_release_after_sync": "v0.1.9",
   "reviewed_on": "2026-12-26",
-  "scope": "Merge all 359 commits in v0.17.1..v0.17.4 without publishing a customized release.",
+  "scope": "Merge all 359 commits in v0.17.1..v0.17.4. Integrated via PR #9 and first distributed in customized release v0.1.9.",
   "bootstrap": {
     "comparison_commit": "87ec077e5f56ff66342caef1df1638780acfdf2e",
     "initial_customized_commit": "fcd80467b2cf795a02310a37c921f8f2646ed24e",
@@ -235,16 +235,17 @@
   },
   "cli_compatibility_version": "0.17.4",
   "verification": {
-    "status": "tracked_in_pr",
+    "status": "sync_pr_ci_passed",
     "local_static_checks": [
       "make sqlc",
       "git diff --check"
     ],
     "checks": "https://github.com/wsshow/multica/pull/9/checks",
     "remote_checks": [
-      "Migration numbers, sqlc, backend migrations, all handler shards, Go vulnerability scan, mobile, docs and E2E passed on d9fea60d1. See the PR for the complete results after frontend corrections.",
+      "PR #9 passed all 32 active checks on 1ebe79b7a, including frontend, Go, migration, mobile, E2E and AMD64 integrated image verification.",
       "Verified password-to-second-factor navigation in a CI browser with simulated responses. Screenshots attached to PR #9."
-    ]
+    ],
+    "merge_commit": "d175874659487adb3bde81175c1181667ceb73f8"
   },
   "api_behavior": "Use the advertised compatibility version for runtime gates and keep cli_version for updates and display.",
   "post_merge_adjustments": [

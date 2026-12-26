@@ -15,7 +15,7 @@
 | `v0.1.6` | [定制发布 tag](https://github.com/wsshow/multica/tree/v0.1.6)，上游同步与桌面测试适配经 [PR #6](https://github.com/wsshow/multica/pull/6) 合入 `main` | [`v0.11.1`](https://github.com/multica-ai/multica/releases/tag/v0.11.1)，包含 `v0.11.0` | [`e1fe10d6694848e35dd1aa00e08cd11d93e545ac`](https://github.com/multica-ai/multica/commit/e1fe10d6694848e35dd1aa00e08cd11d93e545ac) | 完整合并 `v0.10.0` 至此 tag 的 146 个提交，保留定制边界；发布检查在 GitHub Actions 执行，未运行本地验证；见[同步记录](upstream-sync.json) |
 | `v0.1.7` | [定制发布 tag](https://github.com/wsshow/multica/tree/v0.1.7)，新增[个人部署](integrated-image.zh.md#个人部署) | [`v0.11.1`](https://github.com/multica-ai/multica/releases/tag/v0.11.1)，沿用 `v0.1.6` 的同步基线 | [`e1fe10d6694848e35dd1aa00e08cd11d93e545ac`](https://github.com/multica-ai/multica/commit/e1fe10d6694848e35dd1aa00e08cd11d93e545ac) | 新增定制个人部署、密码登录和中文安装脚本，CLI 兼容版本仍为 `0.11.1` |
 | `v0.1.8` | [定制发布 tag](https://github.com/wsshow/multica/tree/v0.1.8)，[PR #8](https://github.com/wsshow/multica/pull/8) 合入 `main`，新增个人部署 Redis 选项和独立 CLI 配置向导 | [`v0.17.1`](https://github.com/multica-ai/multica/releases/tag/v0.17.1) | [`bfdc2dcd86e9fbc7831f6d7e42c570aa1a876f5b`](https://github.com/multica-ai/multica/commit/bfdc2dcd86e9fbc7831f6d7e42c570aa1a876f5b) | 合并自 `v0.11.1` 以来的 1,184 个提交，保留个人登录迁移 697、698，上游自动化幂等迁移改为 964、965。见[同步记录](upstream-sync.json) |
-| 未发布 | `feikong/upstream-sync`，基于 `v0.1.8` | [`v0.17.4`](https://github.com/multica-ai/multica/releases/tag/v0.17.4) | [`62f74502cde24882c5cced6ee8d96310112c1274`](https://github.com/multica-ai/multica/commit/62f74502cde24882c5cced6ee8d96310112c1274) | 合入 `v0.17.1` 之后的 359 个提交，保留已发布的迁移编号。见[同步记录](upstream-sync.json) |
+| `v0.1.9` | [定制发布 tag](https://github.com/wsshow/multica/tree/v0.1.9)，[PR #9](https://github.com/wsshow/multica/pull/9) 合入 `main` | [`v0.17.4`](https://github.com/multica-ai/multica/releases/tag/v0.17.4) | [`62f74502cde24882c5cced6ee8d96310112c1274`](https://github.com/multica-ai/multica/commit/62f74502cde24882c5cced6ee8d96310112c1274) | 合入 `v0.17.1` 之后的 359 个提交，保留已发布的迁移编号，上游迁移 964、965、992 分别改为 1055、1056、1057。见[同步记录](upstream-sync.json) |
 
 `v0.1.0` 的桌面发行不完整；`v0.1.1` 修复桌面打包，但独立编号仍会触发原有 CLI 功能版本门槛；`v0.1.2` 修复该兼容问题，`v0.1.3` 在此基础上增加一体化镜像发行。保留已发布 tag，避免同一版本号对应不同源码。
 
@@ -38,7 +38,7 @@
 
 文件比对能确认相同内容和剩余差异，不能证明已丢失的 Git 祖先关系。2026-11-04 的首次同步审查了这 137 项差异，确认其属于遥测边界、相关测试、依赖、配置、文档和定制发行修改，并将候选快照作为明确指定的三方对照点。首次集成提交以旧定制主线和官方 `v0.8.0` 为双亲，从这次集成开始建立真实可追溯的合并关系；不将候选点标为已恢复的历史祖先。后续按[同步策略](customization.md#synchronizing-upstream-features)复用 `feikong/upstream-sync`，`upstream/source` 仅跟踪已经导入的纯净官方快照。
 
-初始源码中的 Web 和 Desktop `package.json` 都声明 `0.7.2`，这是版本元数据证据，不能单独证明源码等于官方 tag。定制版 `v0.1.8` 发布时，根目录、Web、Desktop 包版本统一为 `0.1.8`，对应官方 `v0.17.1`。`v0.1.7` 沿用 `v0.1.6` 的官方 `v0.11.1` 基线。此前 `v0.1.5` 对应官方 `v0.10.0`，`v0.1.4` 对应官方 `v0.8.0`。变更记录见 [Changelog](../CHANGELOG.md)。Go 的 `go.mod` 版本字段描述 Go 工具链要求，不是产品版本。
+初始源码中的 Web 和 Desktop `package.json` 都声明 `0.7.2`，这是版本元数据证据，不能单独证明源码等于官方 tag。当前根目录、Web、Desktop 包版本统一为 `0.1.9`，对应官方 `v0.17.4`。定制版 `v0.1.8` 对应官方 `v0.17.1`。`v0.1.7` 沿用 `v0.1.6` 的官方 `v0.11.1` 基线。此前 `v0.1.5` 对应官方 `v0.10.0`，`v0.1.4` 对应官方 `v0.8.0`。变更记录见 [Changelog](../CHANGELOG.md)。Go 的 `go.mod` 版本字段描述 Go 工具链要求，不是产品版本。
 
 ## 发行版本与功能兼容版本
 
