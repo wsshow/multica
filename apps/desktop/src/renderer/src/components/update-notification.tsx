@@ -324,6 +324,7 @@ function CornerUpdateCardSurface({
   onLater: () => void;
   onInstall: () => void;
 }) {
+  const { changelogUrl } = getDeploymentLinks();
   const { t } = useT("settings");
   const isPresent = useIsPresent();
   const titleId = useId();
@@ -411,17 +412,17 @@ function CornerUpdateCardSurface({
         body={t(($) => $.desktop.updates.banner_body, { version })}
         closeLabel={t(($) => $.desktop.updates.banner_dismiss)}
         onClose={onClose}
-        footerLeading={
+        footerLeading={changelogUrl && (
           <Button
             variant="link"
             size="sm"
             className="h-auto px-0 text-caption font-normal text-muted-foreground hover:text-foreground"
-            onClick={() => window.desktopAPI.openExternal(changelogUrl(version))}
+            onClick={() => window.desktopAPI.openExternal(changelogUrl)}
           >
             {t(($) => $.desktop.updates.banner_changelog)}
             <ArrowUpRight aria-hidden="true" className="size-3" />
           </Button>
-        }
+        )}
         footerActions={
           <>
             <Button variant="ghost" size="sm" onClick={onLater}>
