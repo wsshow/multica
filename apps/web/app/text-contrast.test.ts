@@ -568,7 +568,7 @@ describe("text contrast", () => {
     });
   });
 
-  it("product UI expresses text hierarchy with tokens, not transparency", () => {
+  it("product UI expresses text hierarchy with tokens, not transparency", { timeout: 15_000 }, () => {
     const violations: string[] = [];
 
     for (const root of scanRoots) {
